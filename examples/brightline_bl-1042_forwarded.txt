@@ -1,0 +1,30 @@
+From: Dana Whitfield <dana@almacornercafe.example>
+To: bookkeeping@almacornercafe.example
+Subject: FWD: Invoice BL-1042 from Brightline — did we already pay this?
+Date: Mon, 15 Jun 2026 09:14:22 -0700
+
+Hey — Brightline emailed this again this morning. Can you check whether
+it's already in the system before we pay it twice?
+
+Thanks,
+Dana
+
+---------- Forwarded message ----------
+From: ap@brightlinelogistics.example
+Subject: Invoice BL-1042 from Brightline Logistics LLC
+
+BRIGHTLINE LOGISTICS LLC
+
+Invoice no: BL-1042
+Issued: 2026-06-10
+Due: 2026-06-24
+Currency: USD
+
+Weekly delivery route, week 23 ....... 1 x $350.00 = $350.00
+Fuel surcharge ....................... 1 x  $42.00 =  $42.00
+
+Subtotal  $392.00
+Tax         $0.00
+TOTAL DUE $392.00
+
+Questions? Reply to this email and our AP team will get back to you.

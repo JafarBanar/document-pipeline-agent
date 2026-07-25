@@ -1,0 +1,29 @@
+NORTHGATE PAPER SUPPLY CO.
+1420 Industrial Parkway, Portland, OR 97211
+billing@northgatepaper.example | (503) 555-0142
+
+                          I N V O I C E
+
+Invoice number : INV-2481
+Issue date     : 2026-06-02
+Due date       : 2026-07-02
+Currency       : USD
+
+Bill to:
+  Alma Corner Cafe
+  88 SE Stark St
+  Portland, OR 97214
+
+--------------------------------------------------------------
+ Description                      Qty    Unit Price      Amount
+--------------------------------------------------------------
+ Kraft takeout bags (case)         12       18.50        222.00
+ Napkins, 1-ply (carton)            8       11.25         90.00
+ Cup sleeves, 12oz (box)           15        6.40         96.00
+--------------------------------------------------------------
+                                         Subtotal        408.00
+                                         Tax (0%)          0.00
+                                         TOTAL            408.00
+
+Terms: Net 30. Please reference the invoice number with payment.
+Thank you for your business.

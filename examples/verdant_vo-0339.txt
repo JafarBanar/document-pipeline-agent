@@ -1,0 +1,19 @@
+* * * VERDANT OFFICE INTERIORS * * *
+      station 02 - counter sale
+   hello@verdantinteriors.example
+
+RECEIPT / INVOICE  VO-0339
+issued: 2026-06-18
+due:    2026-05-18
+
+  2 x desk lamp, walnut      @ 64.00      128.00
+  1 x monitor riser, bamboo  @ 39.50       39.50
+
+  subtotal                               167.50
+  tax (8.5%)                              14.24
+  total (USD)                            181.74
+
+  tender: on account (net terms)
+
+thanks for shopping local!
+returns within 30 days with receipt

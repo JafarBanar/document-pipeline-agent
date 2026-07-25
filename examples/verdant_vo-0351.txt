@@ -1,0 +1,18 @@
+VERDANT OFFICE INTERIORS
+INVOICE
+
+No.        VO-0351
+Issued     2026-07-01
+Due        2026-07-31
+Currency   USD
+Contact    hello@verdantinteriors.example
+
+Items
+- Ergonomic task chair, graphite | qty 2 | unit 189.00 | line total 378.00
+- Chair mat, 45x53               | qty 2 | unit  24.00 | line total  48.00
+
+Subtotal   426.00
+Tax 8.5%    36.21
+Total      462.21
+
+Payable within 30 days of issue. Reference VO-0351 with your payment.
