@@ -1,14 +1,14 @@
 # document-pipeline-agent
 
-Turn a folder of messy supplier invoices into a clean SQLite database, CSV exports, and an anomaly report — with Claude doing the reading and plain Python doing the checking.
+Turn a folder of messy supplier invoices into a clean SQLite database, CSV exports, and an anomaly report. Claude reads the documents and plain Python does the checking.
 
 ## The problem
 
-Small businesses receive supplier invoices as PDFs, plain-text emails, forwarded threads, and till receipts — every vendor with its own layout. Keying them into a spreadsheet by hand is slow, and the errors that matter (a duplicate invoice paid twice, a total that doesn't match its line items) are exactly the ones a tired human misses. This pipeline does the data entry and runs the checks a careful bookkeeper would.
+Small businesses receive supplier invoices as PDFs, plain-text emails, forwarded threads, and till receipts, and every vendor has its own layout. Keying them into a spreadsheet by hand is slow, and errors such as a duplicate invoice or a total that doesn't match its line items are easy to miss. This pipeline does the data entry and checks for them.
 
 ## What it does
 
-- **Extracts** structured data (vendor, dates, currency, line items, totals) from `.pdf`, `.txt`, and `.md` documents using Claude with a schema-enforced output — including awkward inputs like email forwards and receipt-style layouts.
+- **Extracts** structured data (vendor, dates, currency, line items, totals) from `.pdf`, `.txt`, and `.md` documents using Claude with a schema-enforced output, including email forwards and receipt-style layouts.
 - **Stores** everything in SQLite with idempotent upserts keyed on `(vendor, invoice number)`, so re-running an ingest never creates duplicates.
 - **Exports** the `invoices` and `line_items` tables to CSV for your spreadsheet or accounting tool.
 - **Flags anomalies** with deterministic rule checks:
@@ -81,7 +81,7 @@ The bundled `examples/` folder contains six fictional invoices from three vendor
 
 ## How extraction works
 
-Each document goes to Claude (`claude-opus-4-8`) in a single request — PDFs as a native document block (no OCR step, no layout heuristics), text files inline — and the response is constrained to a Pydantic schema via the SDK's structured-output parse helper, so what comes back is always a validated `Invoice` object, never free text to post-process. The prompt instructs the model to transcribe exactly what the document says, record dates as ISO strings, and note anything ambiguous in an `extraction_notes` field rather than guessing. Everything after that is deterministic Python: arithmetic verification, deduplication, date logic, and outlier detection run as SQL and stdlib code against the database. That split is deliberate — a language model is the right tool for reading a receipt with a crooked layout, and the wrong tool for deciding whether 329.00 + 88.50 + 46.50 equals 434.00. AI for perception, plain code for judgment, and every flag in the report is reproducible.
+Each document goes to Claude (`claude-opus-4-8`) in a single request (PDFs as a native document block with no OCR step, text files inline), and the response is constrained to a Pydantic schema via the SDK's structured-output parse helper, so what comes back is always a validated `Invoice` object or an error. The prompt instructs the model to transcribe exactly what the document says, record dates as ISO strings, and note anything ambiguous in an `extraction_notes` field rather than guessing. Everything after that is deterministic Python: arithmetic verification, deduplication, date logic, and outlier detection run as SQL and stdlib code against the database. That split is deliberate: the model reads the layout, but code decides whether 329.00 + 88.50 + 46.50 equals 434.00, so every flag can be reproduced from the database.
 
 ## Architecture
 
@@ -115,4 +115,4 @@ document-pipeline-agent/
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
